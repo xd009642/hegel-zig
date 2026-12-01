@@ -238,7 +238,9 @@ pub const TestCase = struct {
             return @intCast(value);
         }
         const byte_count = (info.bits + @intFromBool(info.signedness == .unsigned) + 7) / 8;
-        const Signed = std.meta.Int(.signed, byte_count * 8);
+        // This lower bound selects exactly byte_count signed bytes on both
+        // Zig 0.16 and 0.17, whose integer type construction builtins differ.
+        const Signed = std.math.IntFittingRange(-(@as(comptime_int, 1) << (byte_count * 8 - 1)), 0);
         var low: [byte_count]u8 = undefined;
         var high: [byte_count]u8 = undefined;
         var out: [byte_count]u8 = undefined;
