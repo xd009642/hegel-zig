@@ -1,0 +1,21 @@
+.{
+    .name = .hegel_zig,
+    .version = "0.0.1",
+    .minimum_zig_version = "0.16.0",
+    .fingerprint = 0x7eb239640917a6aa,
+    // Official npm archives wrap the 0.53.3 release libraries without requiring
+    // npm at build time; standalone GitHub .so assets are not Zig packages.
+    .dependencies = .{
+        .libhegel_linux_x86_64 = .{
+            .url = "https://registry.npmjs.org/@hegeldev/hegel-linux-x64/-/hegel-linux-x64-0.6.3.tgz",
+            .hash = "N-V-__8AAOU8VAD5BreRp96mbrX42FcJUX1aetqwhaYFrJoh",
+            .lazy = true,
+        },
+        .libhegel_linux_aarch64 = .{
+            .url = "https://registry.npmjs.org/@hegeldev/hegel-linux-arm64/-/hegel-linux-arm64-0.6.3.tgz",
+            .hash = "N-V-__8AAD1YTgDf0oCJMdqYAGAl-tDTj90o66Df4i8N5PwT",
+            .lazy = true,
+        },
+    },
+    .paths = .{ "build.zig", "build.zig.zon", "README.md", "src", "include", "tests", "examples", "docs" },
+}
